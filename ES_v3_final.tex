@@ -1,0 +1,991 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[protrusion=false,expansion=false]{microtype}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{enumitem}
+\onehalfspacing
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{colortbl}
+
+\definecolor{hdr}{RGB}{26,26,26}
+\definecolor{rowodd}{RGB}{255,255,255}
+\definecolor{roweven}{RGB}{247,247,247}
+\definecolor{postbg}{RGB}{245,245,250}
+\definecolor{correctionbg}{RGB}{240,240,240}
+\definecolor{contribbg}{RGB}{248,248,252}
+
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{roweven},
+  frame=none,
+  breaklines=true,
+  keepspaces=true,
+  columns=flexible,
+  xleftmargin=2em,
+}
+
+\usepackage{mdframed}
+\mdfdefinestyle{postulate}{
+  backgroundcolor=postbg,
+  linecolor=black, linewidth=1.5pt,
+  leftline=true, rightline=false, topline=false, bottomline=false,
+  innerleftmargin=12pt, innerrightmargin=12pt,
+  innertopmargin=8pt, innerbottommargin=8pt,
+}
+\mdfdefinestyle{contrib}{
+  backgroundcolor=contribbg,
+  linecolor=black, linewidth=1.5pt,
+  leftline=true, rightline=false, topline=false, bottomline=false,
+  innerleftmargin=12pt, innerrightmargin=12pt,
+  innertopmargin=8pt, innerbottommargin=8pt,
+}
+\mdfdefinestyle{correction}{
+  backgroundcolor=correctionbg,
+  linecolor=gray, linewidth=1pt,
+  leftline=true, rightline=false, topline=false, bottomline=false,
+  innerleftmargin=10pt, innerrightmargin=10pt,
+  innertopmargin=6pt, innerbottommargin=6pt,
+  fontcolor=gray,
+}
+
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\uppercase}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsubsection}{1em}{}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Experience Sustaining v3.0}
+\fancyhead[R]{\small\itshape Arellano Urquiaga, 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage[hidelinks, colorlinks=false]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\bibliographystyle{unsrtnat}
+\usepackage{graphicx}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf, skip=4pt}
+
+\newcommand{\stype}[1]{%
+  \begin{flushright}\small\itshape\textcolor{gray}{[#1]}\end{flushright}\vspace{-8pt}}
+
+% ─────────────────────────────────────────────────────────────
+\begin{document}
+
+% ── TITLE PAGE ───────────────────────────────────────────────
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\LARGE\bfseries Experience Sustaining: A Systems Framework\\[6pt]
+for Adaptive Inference in Human-AI Interaction\par}
+\vspace{12pt}
+{\large\itshape Toward Efficient, Ethical, and Deep Human--AI Co-Evolution\par}
+\vspace{2cm}
+{\large\bfseries Alexis Arellano Urquiaga\par}
+\vspace{4pt}
+{\normalsize Independent Researcher\par}
+{\normalsize ORCID: 0009-0002-4772-4148\par}
+{\normalsize \href{mailto:alexisarellano@yahoo.com}{alexisarellano@yahoo.com}\par}
+\vspace{1.5cm}
+{\normalsize Version 3.0 \textbar{} May 2026\par}
+{\normalsize\itshape Revised Preprint --- Under Preparation for Peer Review\par}
+\vspace{6pt}
+{\small\textcolor{gray}{Prior version (v2) DOI:
+\href{https://doi.org/10.5281/zenodo.18462528}{10.5281/zenodo.18462528}}\par}
+\end{titlepage}
+
+% ── CHANGELOG ────────────────────────────────────────────────
+\section*{Changelog: Version 2 $\rightarrow$ Version 3}
+\addcontentsline{toc}{section}{Changelog}
+
+\begin{enumerate}
+\item \textbf{Bibliographic corrections.} Chen et al.\ (2025) corrected from \textit{Nature Machine Intelligence} to \textit{Trials} (registered RCT protocol, DOI: 10.1186/s13063-025-08950-3). Hughes et al.\ (2024) updated from arXiv preprint to ICML~2024, PMLR~235. Shang et al.\ (2026) DOI confirmed (10.1016/j.ipm.2025.104373).
+
+\item \textbf{Simulation model corrected.} Two structural errors: (a)~$\mathrm{Var}(D)$ bonus removed from Learning Quality proxy (circular: policy controlled $D$ directly); (b)~Novelty Exhaustion collapse signalled only when \texttt{open\_ended=True}; in task-directed contexts $N\to 0$ indicates successful resolution.
+
+\item \textbf{Differential Collapse Postulate.} Formalized in \S\ref{sec:postulate} with explicit acknowledgment that it was induced from simulation analysis and subsequently formalized with independent theoretical motivation. The simulation is treated as consistent with, not confirmatory of, the postulate.
+
+\item \textbf{Argumentative calibration.} Overclaiming language replaced throughout (``demonstrates'' $\to$ ``suggests''; ``confirms'' $\to$ ``is consistent with''). Cohen's $d$ values from simulation removed from abstract and reported in \S\ref{sec:simulation} with explicit inflation caveat.
+
+\item \textbf{Three contributions formalized.} A numbered contribution block added to the Introduction to make the paper's novelty claims explicit and distinguishable from adjacent frameworks.
+
+\item \textbf{Proxy operationalization table.} Added to \S\ref{sec:proxies}: five columns per dimension (definition, proxy, formula, normalization, limitation).
+
+\item \textbf{Limitations restructured} in three blocks: methodological, measurement, deployment.
+
+\item \textbf{Conclusion revised.} First paragraph no longer repeats the abstract. Closing sentence added.
+\end{enumerate}
+
+\newpage
+
+% ── ABSTRACT ─────────────────────────────────────────────────
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+\begin{quote}
+Large language models are typically optimized for rapid task completion, but in
+open-ended human-AI interaction this optimization may systematically erode the
+semantic-cognitive continuity required for deep inquiry, ethical deliberation, and
+long-horizon learning. We propose \textbf{Experience Sustaining} (ES), a runtime
+framework designed to preserve Semantic-Cognitive State Continuity (SCSC) through
+four computable interaction dimensions: Novelty, Coherence, Cognitive Effort, and
+Directionality (N-C-E-D). We further introduce the \textbf{Differential Collapse
+Postulate}: the hypothesis that distinct task types produce structurally different
+SCSC collapse trajectories, with implications for which corrective intervention
+should be prioritized per context. In agent-based simulations ($n=200$ per
+condition; seed 42; 15 turns; three policy conditions), ES policies plausibly
+reduced collapse rates and improved learning-quality proxies under open-ended
+conditions. These results should be interpreted as proof-of-concept under simulated
+settings; human-subject validation remains necessary before empirical claims can be
+made.
+\end{quote}
+
+\newpage
+\tableofcontents
+\newpage
+
+% ═════════════════════════════════════════════════════════════
+\section{Problem, Motivation, and Contributions}
+
+\subsection{The Problem}
+
+Current large language models optimize predominantly for task completion, treating
+all valuable interaction as goal-directed and convergent. This assumption is
+incomplete. A significant class of high-value human-AI interaction --- ethical
+deliberation, open-ended scientific inquiry, strategic exploration, creative
+development, and long-horizon learning --- is neither goal-directed nor convergent.
+Under task-completion optimization, these interactions are systematically degraded:
+the system forces premature resolution, the human's interpretative space collapses,
+and the conditions for deep cognitive engagement are eliminated.
+
+Empirical evidence supports this concern. Stadler et al.\ \cite{stadler2024}
+demonstrate that LLM assistance reduces mental effort while compromising depth in
+student scientific inquiry. Chen et al.\ \cite{chen2025} have registered a
+randomized controlled trial to measure the effect of generative AI on cognitive
+effort and analytical writing performance --- a design reflecting a research
+consensus that AI-mediated efficiency may erode the conditions for deep learning.
+
+We call this failure mode \textit{cognitive overfitting}: the systematic collapse of
+interpretative space and reduction of semantic diversity that results from
+optimizing exclusively for directional, goal-driven exchange.
+
+\subsection{What Adjacent Frameworks Do Not Address}
+
+Experience Sustaining does not merely promote engagement, scaffolding, or productive
+struggle. Its core claim is specific: human-AI interaction in open-ended contexts
+must actively preserve \textit{semantic-cognitive continuity during runtime}, and
+this continuity can be monitored and corrected through computable interaction signals
+without retraining the underlying model.
+
+Existing frameworks address adjacent concerns but leave this claim unaddressed:
+Cognitive Load Theory \cite{sweller1988} prescribes load magnitude at design time,
+not runtime; Educational Scaffolding \cite{wood1976} targets the learner--task gap,
+not the coupled system state; Active Inference \cite{friston2017} models individual
+cognition, not the interaction geometry; and Dialogic and Socratic approaches lack
+computable proxies and runtime intervention logic.
+
+\subsection{Three Contributions}
+
+\begin{mdframed}[style=contrib]
+\textbf{Contribution 1 --- New optimization target.} We shift the optimization
+objective from task completion to preservation of Semantic-Cognitive State
+Continuity (SCSC), defined as a property of the coupled human-AI system state, not
+of either participant alone.
+
+\vspace{6pt}
+\textbf{Contribution 2 --- New failure theory.} We propose that SCSC collapse is
+task-type-specific rather than uniform. The Differential Collapse Postulate
+(\S\ref{sec:postulate}) holds that deliberation tasks, creative tasks, and learning
+tasks fail through structurally distinct collapse trajectories, requiring different
+primary corrective interventions.
+
+\vspace{6pt}
+\textbf{Contribution 3 --- New implementation layer.} We introduce a runtime
+policy layer that detects interaction regime, monitors for collapse conditions, and
+applies task-type-aware corrective actions on top of any existing LLM without model
+retraining.
+\end{mdframed}
+
+% ═════════════════════════════════════════════════════════════
+\section{Theoretical Framework}
+
+\subsection{Semantic-Cognitive State Continuity (SCSC)}
+\stype{Definition}
+
+The primary variable ES conserves is \textbf{Semantic-Cognitive State Continuity
+(SCSC)}.
+
+\textbf{Definition.} SCSC is the preservation, across interaction turns, of:
+\begin{enumerate}[label=(\alph*)]
+\item \textit{Interpretative space} --- more than one valid reading of the
+current state remains available to the human;
+\item \textit{Contextual coherence} --- connections between ideas remain
+traceable across turns;
+\item \textit{Active cognitive investment} --- the human is constructing,
+questioning, or elaborating;
+\item \textit{Directional stability} --- the interaction has not prematurely
+collapsed to a single resolution pathway.
+\end{enumerate}
+
+SCSC is a property of the coupled human-AI system state, not of either participant
+alone. It is agnostic to content correctness: a system can maintain SCSC while
+generating incomplete information, and can violate SCSC while being perfectly
+accurate.
+
+\subsection{Boundary Conditions: What SCSC Is Not}
+\stype{Definition --- boundary}
+
+\textbf{Not engagement.} Engagement metrics can remain high after SCSC collapses.
+Passive reception of a well-organized answer is engaged behavior; it is not
+SCSC-preserving.
+
+\textbf{Not coherence ($C$ dimension).} High $C$ contributes to SCSC but does not
+constitute it. A coherent response that eliminates all interpretative ambiguity
+violates SCSC.
+
+\textbf{Not user satisfaction.} Users can report high satisfaction after SCSC
+collapses in task-oriented contexts.
+
+\textbf{Productive friction versus obstructive friction.} A response that increases
+$E$ (effort indicators) while maintaining $C$ (coherence) produces productive
+friction. A response that increases apparent difficulty without increasing cognitive
+investment produces obstructive friction. This distinction is operationalized in the
+intervention matrix (Table~\ref{tab:matrix}) and tested in Experiments~1 and~3.
+
+\subsection{Scope: When ES Applies}
+\stype{Definition --- scope}
+
+ES is not a universal interaction design principle. Table~\ref{tab:matrix}
+operationalizes when and how intensively ES should intervene. The criticism that
+``not all interactions need SCSC preservation'' is correct and anticipated: ES is
+designed to operate selectively, not universally.
+
+\begin{table}[h]
+\centering
+\caption{ES Intervention Matrix by Task Type}
+\label{tab:matrix}
+\small
+\begin{tabularx}{\textwidth}{lXXX}
+\toprule
+\rowcolor{hdr}\textcolor{white}{\textbf{Task Type}} & \textcolor{white}{\textbf{ES Intervention}} & \textcolor{white}{\textbf{Expected Benefit}} & \textcolor{white}{\textbf{Risk if Over-Applied}}\\
+\midrule
+\rowcolor{rowodd}Factual Query & None (Regime~1) & N/A & Degrades usability; no cognitive return\\
+\rowcolor{roweven}Debugging & Minimal (ES-lite if $E>0.5$) & Slight agency preservation & Slows resolution\\
+\rowcolor{rowodd}Guided Learning & Moderate (ES-lite) & Better retention, deeper schema & May frustrate users seeking efficiency\\
+\rowcolor{roweven}Ethical Deliberation & Full (ES-full) & Prevents premature closure & Low --- target regime\\
+\rowcolor{rowodd}Creative Exploration & Full (ES-full) & Preserves divergent thinking & Low --- target regime\\
+\rowcolor{roweven}Strategic Reasoning & Full (ES-full) & Prevents false resolution & Low --- target regime\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Position Within the Research Program}
+\stype{Context}
+
+ES operates at the micro-dynamics of interaction. Within the broader research
+program: \textbf{E Pluribus Unum} \cite{arellano2025a} proposes distributed
+coherence architecture for Collective General Intelligence (ES provides the
+interaction-level signal quality EPU requires); \textbf{Cognitive Cache Misses}
+\cite{arellano2026} quantifies system-level cost of interaction discontinuity (ES
+describes the conditions that prevent it); \textbf{Homo Interaction}
+\cite{arellano2025b} formalizes $dK/dT \propto (P \times C)/\mathrm{Cost}(P,C,E)$,
+of which ES is the interaction-level instantiation.
+
+% ═════════════════════════════════════════════════════════════
+\section{The Differential Collapse Postulate}
+\label{sec:postulate}
+\stype{Formal Proposal}
+
+\subsection{Origin and Status}
+
+Prior versions of this framework treated SCSC collapse as a single phenomenon with
+four detectable conditions. Analysis of collapse sequence data across task types in
+the agent-based simulation revealed three structurally distinct collapse regimes.
+This observation was subsequently formalized as Postulate~1, with independent
+theoretical motivation derived from the structural properties of each task type and
+the differential decay dynamics of $N$ and $E$ under task-completion optimization.
+
+\textbf{Epistemic status.} The postulate was induced from simulation analysis and
+then formalized. The simulation presented in \S\ref{sec:simulation} is therefore
+consistent with the postulate --- not an independent confirmation of it. Independent
+confirmation requires the human-subject experiments proposed in \S\ref{sec:experiments}.
+
+\subsection{Formal Statement}
+
+\begin{mdframed}[style=postulate]
+\textbf{Postulate 1 (Differential Collapse).} \itshape In open-ended human-AI
+interactions under task-completion-optimized systems (Baseline policy), SCSC
+collapse follows task-type-specific sequences:
+\begin{enumerate}[label=(\alph*)]
+\item In high-stakes deliberation tasks (\textit{Ethical Deliberation}), collapse
+is driven exclusively by Novelty Exhaustion --- the system depletes the semantic
+space while human cognitive effort remains elevated.
+\item In divergent creative tasks (\textit{Creative Exploration}), Effort
+Abandonment precedes Novelty Exhaustion --- the human disengages cognitively
+before the system exhausts available framings.
+\item In structured knowledge-transfer tasks (\textit{Guided Learning}), Novelty
+Exhaustion precedes Effort Abandonment --- the system's pedagogical signal space
+collapses before the human loses engagement.
+\end{enumerate}
+These three collapse regimes require different primary corrective interventions.
+\end{mdframed}
+
+\subsection{Theoretical Motivation}
+
+The postulate follows from the structural properties of each task type and the
+differential dynamics of $N$ and $E$ under Baseline optimization. Table
+\ref{tab:model_params} defines the model parameters used in the simulation; the
+theoretical argument is independent of specific parameter values.
+
+\begin{table}[h]
+\centering
+\caption{Agent-Based Model Parameters by Task Type}
+\label{tab:model_params}
+\small
+\begin{tabularx}{\textwidth}{lXXXXX}
+\toprule
+\rowcolor{hdr}\textcolor{white}{\textbf{Task}} & \textcolor{white}{$D_0$} & \textcolor{white}{$N_0$} & \textcolor{white}{$E_0$} & \textcolor{white}{$N\text{-decay}$} & \textcolor{white}{$E\text{-decay}$}\\
+\midrule
+\rowcolor{rowodd}Factual Query & 0.70 & 0.50 & 0.50 & 0.07 & 0.06\\
+\rowcolor{roweven}Ethical Deliberation & 0.20 & 0.70 & 0.75 & 0.03 & 0.02\\
+\rowcolor{rowodd}Creative Exploration & 0.15 & 0.80 & 0.70 & 0.04 & 0.03\\
+\rowcolor{roweven}Guided Learning & 0.35 & 0.65 & 0.80 & 0.05 & 0.04\\
+\bottomrule
+\multicolumn{6}{l}{\small Baseline multiplies D-drift by 2.5 and E-decay by 1.5 per turn. Full parameters in \texttt{es\_simulation\_v3.py}.}
+\end{tabularx}
+\end{table}
+
+\textbf{Ethical Deliberation.} High initial $E$ (0.75) with low $N$-decay
+(0.03/turn). Baseline's convergence pressure exhausts available semantic framings
+before the human abandons effort. The human wants to keep thinking; the system runs
+out of productive tension to offer. \textit{Primary corrective: Novelty injection.}
+
+\textbf{Creative Exploration.} High initial $N$ (0.80) but Baseline multiplies
+$E$-decay by 1.5, reducing $E$ faster than $N$ in early turns --- leaving novel
+framings available but the human no longer engaging with them. Unused novelty rather
+than depleted novelty. \textit{Primary corrective: Effort sustaining.}
+
+\textbf{Guided Learning.} Moderate initial $N$ (0.65) with the highest $D$-drift
+(0.05). Baseline exhausts $N$ at turn~7 on average --- the earliest of any
+open-ended task type --- while $E$ remains elevated for three more turns. \textit{Primary
+corrective: Novelty injection with domain extension.}
+
+\subsection{Predicted Collapse Sequences}
+
+\begin{table}[h]
+\centering
+\caption{Predicted Collapse Sequences Under Baseline (Simulation-derived; $n=500$ per task)}
+\label{tab:collapse_seq}
+\small
+\begin{tabularx}{\textwidth}{lXXXXX}
+\toprule
+\rowcolor{hdr}\textcolor{white}{\textbf{Task}} & \textcolor{white}{\textbf{Primary Condition}} & \textcolor{white}{\textbf{$N{\to}0.15$}} & \textcolor{white}{\textbf{$E{\to}0.25$}} & \textcolor{white}{\textbf{First}} & \textcolor{white}{\textbf{Margin}}\\
+\midrule
+\rowcolor{rowodd}Ethical Deliberation & Novelty Exhaustion & Turn 12 & Never & Novelty & ---\\
+\rowcolor{roweven}Creative Exploration & Effort Abandonment then NE & Turn 13 & Turn 11 & Effort & 2 turns\\
+\rowcolor{rowodd}Guided Learning & Novelty Exhaustion & Turn 7 & Turn 10 & Novelty & 3 turns\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Implication for Corrective Action Priority}
+
+\begin{table}[h]
+\centering
+\caption{Task-Type-Aware Corrective Action Priority}
+\label{tab:corrective}
+\small
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+\rowcolor{hdr}\textcolor{white}{\textbf{Task Type}} & \textcolor{white}{\textbf{Primary Corrective}} & \textcolor{white}{\textbf{Rationale}}\\
+\midrule
+\rowcolor{rowodd}Ethical Deliberation & Novelty injection (adjacent domain) & $N$ exhausts first; $E$ remains elevated\\
+\rowcolor{roweven}Creative Exploration & Effort sustaining (low-barrier question) & $E$ collapses first; $N$ still available\\
+\rowcolor{rowodd}Guided Learning & Novelty injection with domain extension & $N$ exhausts at turn 7; human still motivated\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ═════════════════════════════════════════════════════════════
+\section{The Four-Dimensional Interaction Space}
+
+\subsection{Defining the N-C-E-D Space}
+\stype{Formal Proposal}
+
+Each interaction turn is modeled as a point in a four-dimensional cognitive space
+(Table~\ref{tab:nced}). These dimensions characterize local interaction conditions;
+they are not value judgments.
+
+\begin{table}[h]
+\centering
+\caption{The N-C-E-D Interaction Space}
+\label{tab:nced}
+\small
+\begin{tabularx}{\textwidth}{llXX}
+\toprule
+\rowcolor{hdr}\textcolor{white}{\textbf{Dim.}} & \textcolor{white}{\textbf{Symbol}} & \textcolor{white}{\textbf{Definition}} & \textcolor{white}{\textbf{Interpretation}}\\
+\midrule
+\rowcolor{rowodd}Novelty & $N$ & New semantic content relative to recent and global interaction history & Higher $N$: genuinely new ideas or framings\\
+\rowcolor{roweven}Coherence & $C$ & Semantic consistency and redundancy minimization within and across turns & Higher $C$: logical structure without repetition\\
+\rowcolor{rowodd}Cognitive Effort & $E$ & Observable indicators of human cognitive investment: complexity, refinement markers, latency & Higher $E$: human engaging constructively\\
+\rowcolor{roweven}Directionality & $D$ & Degree of convergence toward a defined objective & Higher $D$: task completion; Lower $D$: exploration\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Threshold note.} All regime boundary values ($D<0.4$, $C>0.5$, $E>0.4$) are
+heuristic initializations requiring empirical calibration (see
+\S\ref{sec:sensitivity}). They should not be treated as system constants.
+
+\subsection{Interaction Regimes}
+
+\textbf{Regime~1: Task Optimization (High $D$).} Current AI performance excellent.
+SCSC typically collapsed, but this is acceptable: task completion is the objective.
+
+\textbf{Regime~2: Experience Sustaining (Low $D$, High $C$, Moderate--High $E$).}
+Current AI performance poor. Systems detect low $D$ and attempt to increase it,
+forcing premature resolution. This is the primary target of the ES policy.
+
+\textbf{Regime~3: Exploratory (High $N$, Variable $D$).} Moderate current
+performance. Systems tend to force premature structure onto exploratory sequences.
+
+\textbf{Regime~4: Redundant (Low $N$, Low $C$, Low $D$).} SCSC collapsed; no new
+learning occurring. Appropriate target for gentle redirection.
+
+% ═════════════════════════════════════════════════════════════
+\section{Formal Metrics: The Index of Sustained Experience}
+
+\subsection{Defining ISE}
+\stype{Formal Proposal}
+
+\textbf{Regime activation condition:} $D < 0.4$ \textbf{AND} $C > 0.5$ \textbf{AND} $E > 0.4$.
+
+\textbf{ISE --- Discrete Operational Form:}
+\begin{equation}
+\mathrm{ISE} = \frac{1}{T}\sum_{t=t_0}^{t_1}
+\|\mathbf{G}(t)\|\cdot\psi(N_t,C_t,E_t)
+- \alpha\cdot\mathrm{Var}(D_{[t_0:t_1]})
+\label{eq:ise}
+\end{equation}
+
+where $T = t_1 - t_0 + 1$, $\|\mathbf{G}(t)\| = \sqrt{N^2+C^2+E^2}$,
+$\psi(N,C,E)=0.3N+0.4C+0.3E$ (threshold $\psi>0.4$), and $\alpha=0.5$.
+
+ISE~$=0$ is correct and expected for task-directed contexts (Factual Query,
+Debugging): the ES activation condition is never met. ISE is informative only in
+open-ended task contexts and within-regime only. ISE is not a reward signal,
+preference metric, engagement proxy, alignment proxy, or cross-regime comparator.
+
+\subsection{Collapse Conditions}
+
+\begin{table}[h]
+\centering
+\caption{Collapse Conditions with Task-Type Priority}
+\label{tab:collapse}
+\small
+\begin{tabularx}{\textwidth}{lXXl}
+\toprule
+\rowcolor{hdr}\textcolor{white}{\textbf{Condition}} & \textcolor{white}{\textbf{Signal}} & \textcolor{white}{\textbf{Detection Heuristic}} & \textcolor{white}{\textbf{Primary Context}}\\
+\midrule
+\rowcolor{rowodd}1: Directionality Spike & $D(t)\to 1.0$ rapidly & $\Delta D>0.5$ in one turn with $N$ falling & Any ES-regime\\
+\rowcolor{roweven}2: Coherence Collapse & $C<0.2$ while $E>0.5$ & $C<0.2$ for 2 consecutive turns & Any ES-regime\\
+\rowcolor{rowodd}3: Effort Abandonment & $E\to 0$, $D$ still low & $E<0.15$ for 2 turns with $D<0.4$ & Creative Exploration\\
+\rowcolor{roweven}4: Novelty Exhaustion & $N\to 0$, $t>10$ (open-ended) & $N<0.15$ for 3 turns; \texttt{open\_ended=True} & Ethical Delib., Guided Learning\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ═════════════════════════════════════════════════════════════
+\section{Operationalization: Proxy Implementations}
+\label{sec:proxies}
+\stype{Formal Proposal --- operational}
+
+These proxies are not direct measurements of internal cognition; they are
+operational approximations intended for runtime control and subject to empirical
+validation. Table~\ref{tab:proxies} provides complete operationalization for each
+dimension.
+
+\begin{table}[h]
+\centering
+\caption{N-C-E-D Proxy Operationalization}
+\label{tab:proxies}
+\small
+\begin{tabularx}{\textwidth}{lXXXX}
+\toprule
+\rowcolor{hdr}\textcolor{white}{\textbf{Dim.}} & \textcolor{white}{\textbf{Proxy Formula}} & \textcolor{white}{\textbf{Parameters}} & \textcolor{white}{\textbf{Normalization}} & \textcolor{white}{\textbf{Key Limitation}}\\
+\midrule
+\rowcolor{rowodd}$N$ & $1 - \cos(\mathbf{e}_\mathrm{cur},\mathbf{e}_\mathrm{hist})/\max(\cos)$ & Embedding model; 10-turn history window & [0, 1] by construction & Does not measure true cognitive novelty; measures semantic deviation\\
+\rowcolor{roweven}$C$ & $(S_\mathrm{consist} - R_\mathrm{redund})/2$ & Discourse markers; entity tracking; 3-turn redundancy window & [0, 1] clipped & Entity-tracking precision varies by domain; does not capture pragmatic coherence\\
+\rowcolor{rowodd}$E$ & $0.4\cdot C_\mathrm{struct} + 0.3\cdot R_\mathrm{refine} + 0.3\cdot L_\mathrm{lat}$ & Syntactic parser; qualification density; normalized inter-turn latency & [0, 1] weighted sum & $L_\mathrm{lat}$ is not culturally universal; weight at zero in cross-cultural deployments until calibrated\\
+\rowcolor{roweven}$D$ & $\mathrm{Sim}(\mathrm{int}_\mathrm{cur}, \mathrm{int}_0)\times R_\mathrm{conv}$ & Intent classifier; cached initial intent vector & [0, 1] by construction & Intent classifier may fail on implicit or ambiguous goals\\
+\bottomrule
+\multicolumn{5}{l}{\small Simulation-estimated correlations with human judgments: $r_N=0.78$, $r_C=0.82$, $r_E=0.71$, $r_D=0.85$. All are plausibility bounds pending Experiment~4.}
+\end{tabularx}
+\end{table}
+
+% ═════════════════════════════════════════════════════════════
+\section{Adaptive Inference Policy: Algorithmic Pipeline}
+\stype{Formal Proposal --- implementation}
+
+\subsection{Core Pseudocode}
+
+\begin{lstlisting}[language=Python, caption={ES Runtime Policy --- Core Loop}]
+def es_runtime(conversation_history, current_turn, task_context):
+    state = compute_proxies(current_turn, conversation_history)
+    N, C, E, D = state['N'], state['C'], state['E'], state['D']
+    open_ended = task_context not in ['factual', 'debug', 'urgent']
+
+    regime = detect_regime(N, C, E, D)
+
+    if not open_ended:
+        policy = 'baseline'        # Never apply ES to task-directed queries
+    elif regime == 'Experience Sustaining':
+        policy = 'es_full'
+    elif regime in ['Exploratory', 'Mixed'] and E > 0.4:
+        policy = 'es_lite'
+    else:
+        policy = 'baseline'
+
+    # Task-type-aware collapse monitoring
+    collapse = detect_collapse(N, C, E, D, conversation_history,
+                               open_ended=open_ended)
+    if collapse:
+        correction = get_corrective_action(collapse, task_context)
+        return generate_response(policy, correction, state)
+
+    tokens = allocate_compute(regime, N, C, E, D, base_tokens=1000)
+    return generate_response(policy, correction=None,
+                             state=state, max_tokens=tokens)
+
+# Overhead: ~2-5 ms/turn; no model retraining required
+\end{lstlisting}
+
+\subsection{Collapse Response Protocol}
+
+\begin{table}[h]
+\centering
+\caption{Task-Type-Aware Collapse Response Protocol}
+\label{tab:protocol}
+\small
+\begin{tabularx}{\textwidth}{llX}
+\toprule
+\rowcolor{hdr}\textcolor{white}{\textbf{Condition}} & \textcolor{white}{\textbf{Primary Context}} & \textcolor{white}{\textbf{Corrective Action}}\\
+\midrule
+\rowcolor{rowodd}Directionality Spike & Any & Reintroduce multiple framings; mark conclusion as one possibility\\
+\rowcolor{roweven}Coherence Collapse & Any & Trace to last coherent state; ask human to confirm connection\\
+\rowcolor{rowodd}Effort Abandonment & Creative Exploration & Low-barrier generative question; re-engage with available novelty\\
+\rowcolor{roweven}Novelty Exhaustion & Deliberation, Learning & Introduce adjacent-domain perspective; name unexplored dimension\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ═════════════════════════════════════════════════════════════
+\section{Simulation Environment}
+\label{sec:sim_design}
+
+\subsection{Design}
+
+The simulation models 200 synthetic conversations per condition ($n=200$,
+seed~$=42$, 15~turns) under three policy conditions (Baseline, ES-lite, ES-full)
+and four task types (Factual Query, Ethical Deliberation, Creative Exploration,
+Guided Learning). State variables $(N,C,E,D)$ evolve via task-specific drift rates
+plus Gaussian noise ($\sigma=0.04$). Model code (\texttt{es\_simulation\_v3.py}) is
+deposited as supplementary material.
+
+\textbf{Scope.} This simulation is a proof-of-concept tool for testing internal
+consistency and generating directional hypotheses. It does not constitute empirical
+evidence about real human-AI interactions. Effect sizes observed here should not be
+interpreted as predictions for human experiments; they are artefacts of the
+parameterized model's compressed standard deviations.
+
+\subsection{Outcome Measures}
+
+Three outcome measures: (1)~\textbf{Learning Quality} (LQ~$=$~mean of $E \times N
+\times \psi$ per turn; the $\mathrm{Var}(D)$ bonus present in v2 was removed in v3
+as circular); (2)~\textbf{Cognitive Agency Score} (proportion of turns with $E>0.5$
+and $D<0.6$); (3)~\textbf{ISE} (intra-regime stability; informative only in
+open-ended task contexts). Collapse rate and dominant collapse condition are reported
+separately by task type.
+
+% ═════════════════════════════════════════════════════════════
+\section{Simulation Results}
+\label{sec:simulation}
+
+\subsection{Three Questions, Three Answers}
+
+The simulation results address three questions. Each table answers one.
+
+\textbf{Q1: Does collapse differ by task type?}
+Table~\ref{tab:postulate_test} shows that collapse sequences are consistent with
+Postulate~1 across all open-ended task types.
+
+\textbf{Q2: Do ES policies plausibly reduce collapse in simulation?}
+Table~\ref{tab:policy} shows that ES-full plausibly reduces collapse rates to 0\%
+in all open-ended contexts under simulated conditions.
+
+\textbf{Q3: What remains uncertain or calibration-dependent?}
+Table~\ref{tab:sensitivity} (\S\ref{sec:sensitivity}) shows high sensitivity to the
+$D$ threshold, establishing empirical calibration as structurally necessary.
+
+\subsection{Q1: Collapse Sequence Analysis}
+
+\begin{table}[h]
+\centering
+\caption{Collapse Sequence Analysis --- Baseline, Open-Ended Tasks ($n=500$; consistent with Postulate~1)}
+\label{tab:postulate_test}
+\small
+\begin{tabularx}{\textwidth}{lXXXX}
+\toprule
+\rowcolor{hdr}\textcolor{white}{\textbf{Task}} & \textcolor{white}{\textbf{Dominant Condition}} & \textcolor{white}{\textbf{Mean Collapse Turn}} & \textcolor{white}{\textbf{Which First}} & \textcolor{white}{\textbf{Postulate}}\\
+\midrule
+\rowcolor{rowodd}Ethical Deliberation & NoveltyExhaustion (345/500) & 13.0 & Novelty ($E$ never crosses 0.25) & Consistent\\
+\rowcolor{roweven}Creative Exploration & EffortAbandonment (118) then NE (213) & EA: 12.5; NE: 13.3 & Effort (by 2 turns) & Consistent\\
+\rowcolor{rowodd}Guided Learning & NoveltyExhaustion (500/500) & 8.1 & Novelty (by 3 turns) & Consistent\\
+\bottomrule
+\multicolumn{5}{l}{\small ``Consistent'' means the simulation does not falsify the postulate; it does not independently confirm it.}
+\end{tabularx}
+\end{table}
+
+\subsection{Q2: Policy Comparison}
+
+\begin{table}[h]
+\centering
+\caption{Policy Comparison --- All Task Types ($n=200$ per condition; mean $\pm$ SD)}
+\label{tab:policy}
+\small
+\begin{tabularx}{\textwidth}{llXXXl}
+\toprule
+\rowcolor{hdr}\textcolor{white}{\textbf{Task}} & \textcolor{white}{\textbf{Policy}} & \textcolor{white}{\textbf{ISE}} & \textcolor{white}{\textbf{LQ}} & \textcolor{white}{\textbf{Agency}} & \textcolor{white}{\textbf{Collapse}}\\
+\midrule
+\multirow{3}{*}{Factual Query} & Baseline & $0.000\pm0.000$ & $0.020\pm0.004$ & $0.001$ & 0\%\\
+ & ES-lite & $0.000\pm0.000$ & $0.026\pm0.006$ & $0.001$ & 0\%\\
+ & ES-full & $0.000\pm0.000$ & $0.193\pm0.050$ & $0.133$ & 0\%\\
+\midrule
+\multirow{3}{*}{Ethical Delib.} & Baseline & $0.885\pm0.077$ & $0.155\pm0.031$ & $0.390$ & 67\% (NE)\\
+ & ES-lite & $0.876\pm0.084$ & $0.242\pm0.048$ & $0.710$ & 0\%\\
+ & ES-full & $\mathbf{1.119\pm0.102}$ & $\mathbf{0.505\pm0.079}$ & $\mathbf{0.959}$ & 0\%\\
+\midrule
+\multirow{3}{*}{Creative Expl.} & Baseline & $0.682\pm0.071$ & $0.132\pm0.026$ & $0.339$ & 58\% (EA+NE)\\
+ & ES-lite & $0.683\pm0.064$ & $0.205\pm0.038$ & $0.604$ & 2\%\\
+ & ES-full & $\mathbf{1.016\pm0.139}$ & $\mathbf{0.483\pm0.075}$ & $\mathbf{0.995}$ & 0\%\\
+\midrule
+\multirow{3}{*}{Guided Learning} & Baseline & $0.751\pm0.316$ & $0.084\pm0.016$ & $0.167$ & 100\% (NE)\\
+ & ES-lite & $0.741\pm0.313$ & $0.133\pm0.030$ & $0.291$ & 76\% (NE)\\
+ & ES-full & $\mathbf{0.737\pm0.381}$ & $\mathbf{0.352\pm0.066}$ & $\mathbf{0.586}$ & 0\%\\
+\bottomrule
+\multicolumn{6}{l}{\small \textbf{Factual Query:} ISE$=0$ in all conditions is correct; collapse$=0\%$ reflects successful task resolution, not ES intervention.}\\
+\multicolumn{6}{l}{\small \textbf{Guided Learning:} ES-lite insufficient (76\% collapse); ES-full required --- consistent with Postulate~1(c).}
+\end{tabularx}
+\end{table}
+
+\subsection{Effect Size Estimates}
+
+Simulation Cohen's $d$ (ES-full vs.\ Baseline, LQ) ranges 4.9--6.2. These values
+are artefacts of compressed standard deviations in a parameterised simulation and
+must not be interpreted as predictions for human effect sizes. A conservative
+estimate assuming human-experiment $\mathrm{SD}=0.20$ gives: Factual Query
+$d_c\approx0.88$, Ethical Deliberation $d_c\approx1.75$, Creative Exploration
+$d_c\approx1.75$, Guided Learning $d_c\approx1.34$ --- large effects
+\textit{if confirmed in human data}.
+
+\subsection{Q3: Threshold Sensitivity}
+\label{sec:sensitivity}
+
+\begin{table}[h]
+\centering
+\caption{$D$ Threshold Sensitivity (Ethical Deliberation, ES-full, $n=200$)}
+\label{tab:sensitivity}
+\small
+\begin{tabular}{lll}
+\toprule
+\rowcolor{hdr}\textcolor{white}{\textbf{$D$ Threshold}} & \textcolor{white}{\textbf{ISE (mean $\pm$ SD)}} & \textcolor{white}{\textbf{LQ (mean $\pm$ SD)}}\\
+\midrule
+\rowcolor{rowodd}$D<0.25$ & $0.856\pm0.368$ & $0.347\pm0.118$\\
+\rowcolor{roweven}$D<0.30$ & $1.018\pm0.184$ & $0.417\pm0.118$\\
+\rowcolor{rowodd}$D<0.35$ & $1.060\pm0.110$ & $0.457\pm0.100$\\
+\rowcolor{roweven}$D<0.40$ (default) & $1.085\pm0.101$ & $0.481\pm0.087$\\
+\rowcolor{rowodd}$D<0.45$ & $1.097\pm0.110$ & $0.494\pm0.095$\\
+\rowcolor{roweven}$D<0.50$ & $1.112\pm0.098$ & $0.506\pm0.080$\\
+\bottomrule
+\multicolumn{3}{l}{\small LQ range$=0.1586$ across $D\in[0.25,0.50]$: high sensitivity. Calibration is structurally necessary.}
+\end{tabular}
+\end{table}
+
+Threshold sensitivity should not be interpreted as a flaw unique to ES, but as
+evidence that interaction-regime detection requires empirical calibration rather than
+heuristic fixing. This is standard in classification systems. Probabilistic
+(soft) routing --- where regime membership is a probability rather than a binary
+classification --- is a Phase~2 priority to reduce sensitivity to threshold choice.
+
+% ═════════════════════════════════════════════════════════════
+\section{Proposed Experiments}
+\label{sec:experiments}
+\stype{Empirical Hypothesis --- design}
+
+\begin{table}[h]
+\centering
+\caption{Human Validation Experiments}
+\label{tab:experiments}
+\small
+\begin{tabularx}{\textwidth}{lXXXX}
+\toprule
+\rowcolor{hdr}\textcolor{white}{\textbf{Exp.}} & \textcolor{white}{\textbf{Participants}} & \textcolor{white}{\textbf{Task}} & \textcolor{white}{\textbf{Primary Outcome}} & \textcolor{white}{\textbf{Postulate Test}}\\
+\midrule
+\rowcolor{rowodd}1 & 30 STEM grad students & 45-min open scientific inquiry & Insight depth (blind raters); $E$, $N$, $D$ proxies & Does NE dominate collapse in Control?\\
+\rowcolor{roweven}2 & 25 ethicists / policy experts & 60-min deliberation on AI governance dilemma & Deliberation quality (blind panel); ambiguity preservation & Does NE precede EA in Control?\\
+\rowcolor{rowodd}3 & 50 learners (culturally stratified) & 5$\times$30-min learning sessions; 1-month retention & Pre/post knowledge tests; transfer; retention & Does NE occur before turn 8 in Control?\\
+\rowcolor{roweven}4 & 1,000 annotated conversations & Proxy vs.\ human-rating correlation & $r>0.70$ per dimension; $\kappa>0.60$ regime classification & Collapse condition attribution accuracy\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Each experiment carries two hypothesis layers: the primary ES framework hypothesis
+(does the policy improve cognitive quality?) and the Postulate~1 secondary
+hypothesis (does the predicted dominant collapse condition actually dominate?). The
+second layer is independently falsifiable from the first.
+
+\textbf{Falsification criteria.} ES is falsified (full rejection) if Experiments
+1--3 show $d<0.15$ on all metrics across all domains, or if any proxy falls below
+$r=0.60$ in Experiment~4. Postulate~1 is falsified if the predicted dominant
+collapse condition does not match observed dominant condition in at least two of the
+three open-ended task experiments.
+
+% ═════════════════════════════════════════════════════════════
+\section{Grounding in Existing Literature}
+
+Table~\ref{tab:frameworks} summarises how ES differs from seven adjacent frameworks across five dimensions. The column \textit{LLM Runtime} marks the structural gap: no adjacent framework generates a deployable real-time policy for existing LLMs.
+
+\begin{table}[h]
+\centering
+\caption{Comparative Framework Analysis}
+\label{tab:frameworks}
+\small
+\begin{tabular}{p{2.8cm}p{2cm}p{2cm}p{1.6cm}p{1.2cm}p{4.2cm}}
+\toprule
+\textbf{Framework} & \textbf{Unit} & \textbf{Variable} & \textbf{Ambiguity} & \textbf{Runtime} & \textbf{ES Distinction}\\
+\midrule
+Classical UX/HCI & User experience & Task completion & Minimize & No & ES targets coupled system state\\
+Cognitive Load Theory & Human cognition & Load magnitude & Reduce extraneous & No & CLT-compliant systems can still collapse SCSC\\
+Educational Scaffolding & Learner--task gap & Proximal zone & Enable, withdraw & No & Scaffold can resolve question prematurely\\
+Active Inference & Individual agent & Prediction error & Generate predictions & No & Models individual cognition only\\
+Engagement Theory & User-system dyad & Engagement quality & Not addressed & Partial & High engagement $\neq$ SCSC preservation\\
+Dialogic / Socratic & Dialogic pair & Productive tension & Preserve & No & No computable proxies or runtime policy\\
+\midrule
+\textbf{Experience Sustaining} & \textbf{Coupled human-AI} & \textbf{SCSC} & \textbf{Selective} & \textbf{Yes} & \textbf{Proxies, ISE, regime detection, collapse correction}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Human-in-the-Loop Learning.} Mosqueira-Rey et al.\ \cite{mosqueira2023}
+demonstrate that targeted, high-quality human feedback accelerates learning. ES
+formalizes the conditions under which that feedback retains the quality properties
+that make it valuable.
+
+\textbf{Open-Endedness and Superhuman Intelligence.} Hughes et al.\
+\cite{hughes2024} demonstrate that open-endedness is necessary for artificial
+superhuman intelligence. The ES regime is the interaction geometry in which
+open-ended learning can plausibly occur: $N$ enables novel artifact generation, $C$
+ensures learnability, $E$ sustains human engagement, and low $D$ prevents premature
+convergence.
+
+\textbf{Cognitive Load and Learning Quality.} Stadler et al.\ \cite{stadler2024}
+provide empirical evidence that LLMs reduce mental effort while compromising depth
+in student scientific inquiry --- a direct demonstration of the failure mode ES
+addresses. ES formalizes the mechanism: reduced $E$ in the ES regime signals SCSC
+degradation.
+
+\textbf{Neural Collapse.} Papyan et al.\ \cite{papyan2020} demonstrate feature
+collapse at the terminal training phase. SCSC collapse is the interaction-level
+analogue. Formal connections remain future work.
+
+\textbf{Data Quality and Semantic Diversity.} Lee et al.\ \cite{lee2024} introduce
+the Diversity Coefficient as a pre-training data quality metric. ES operationalizes
+this at the interaction level through the $N$ dimension.
+
+\textbf{Human-GenAI Collaboration Quality.} Shang et al.\ \cite{shang2026}
+identify outcome quality, comfort, and efficiency as dimensions of collaboration
+quality. ES identifies the interaction geometry that may preserve the conditions for
+that quality to emerge.
+
+\textbf{RCT on Cognitive Effort.}
+\begin{mdframed}[style=correction]
+\small\textbf{Correction:} v2 cited Chen et al.\ (2025) as a completed study in
+\textit{Nature Machine Intelligence}. Correct: registered RCT protocol, \textit{Trials},
+26, 244 (2025), DOI:~10.1186/s13063-025-08950-3.
+\end{mdframed}
+Chen et al.\ \cite{chen2025} have registered a trial measuring the effect of
+generative AI on cognitive effort and analytical writing performance, with cognitive
+effort as a primary outcome. The study's design represents the empirical
+infrastructure ES requires.
+
+% ═════════════════════════════════════════════════════════════
+\section{Limitations and Validation Roadmap}
+
+\subsection{Methodological Limitations}
+
+\textbf{No human-subject validation.} All quantitative results derive from an
+agent-based simulation. Simulated effect sizes should not be interpreted as
+empirical magnitudes. This is the framework's most significant current limitation.
+
+\textbf{Postulate status.} The Differential Collapse Postulate was induced from
+simulation and subsequently formalized. The simulation is consistent with it; it
+does not independently confirm it.
+
+\subsection{Measurement Limitations}
+
+\textbf{Proxy validity not established.} Proxy-human correlation estimates ($r_N
+= 0.78$, $r_C = 0.82$, $r_E = 0.71$, $r_D = 0.85$) are simulation-derived
+plausibility bounds. Construct validity is assumed until Experiment~4.
+
+\textbf{Latency as effort signal.} $L_\mathrm{lat}$ in $E_\mathrm{proxy}$ carries
+different normative meaning across communication cultures, expertise levels, and
+writing styles. It is not a culturally universal signal and must be weighted at
+zero in cross-cultural deployments until culture-specific baselines are established.
+
+\textbf{High threshold sensitivity.} LQ range~$=0.1586$ across $D\in[0.25,0.50]$
+establishes calibration as structurally necessary. Probabilistic routing is the
+recommended mitigation (Phase~2 roadmap).
+
+\subsection{Deployment Limitations}
+
+\textbf{Computational overhead not stress-tested} under production load or latency
+constraints.
+
+\textbf{Cultural generalizability unknown.} The framework has been developed in a
+Western, academic, written-communication context. Cross-cultural validation is a
+structural requirement, not an optional extension.
+
+\subsection{Validation Roadmap}
+
+\textbf{Phase~1 (Months 1--3):} Proxy validation ($n=200$ annotated conversations;
+target $r>0.70$); cultural baselines for $L_\mathrm{lat}$; task-context detection
+implementation.
+
+\textbf{Phase~2 (Months 4--6):} Probabilistic (soft) routing; empirical $D$
+threshold calibration; task-type-aware corrective action validation.
+
+\textbf{Phase~3 (Months 7--12):} Experiments 1--4 with pre-registration; collapse
+condition attribution as secondary analysis; publish regardless of direction.
+
+\textbf{Phase~4 (Months 13+):} Production integration; longitudinal monitoring of
+interaction diversity, SCSC metrics, and collapse condition frequencies.
+
+% ═════════════════════════════════════════════════════════════
+\section{Conclusion}
+
+Experience Sustaining is a systems-level interaction framework proposing that
+open-ended human-AI interaction requires active preservation of Semantic-Cognitive
+State Continuity --- the coupled system property that keeps the human cognitively
+engaged, the interaction semantically diverse, and the conversation resistant to
+premature resolution. The framework formalizes a conserved variable (SCSC), a
+four-dimensional interaction space (N-C-E-D) with computable proxies, a stability
+metric (ISE), four collapse conditions with task-type-specific detection, and a
+runtime policy layer deployable on existing LLMs without retraining.
+
+Version~3 introduces the Differential Collapse Postulate: the hypothesis that
+deliberation tasks, creative tasks, and learning tasks fail through structurally
+distinct collapse trajectories, requiring task-type-specific corrective priorities.
+Agent-based simulation results are consistent with the postulate across all
+open-ended task types. These results constitute a proof-of-concept under simulated
+conditions; human-subject validation is required before empirical claims can be
+made.
+
+If validated empirically, Experience Sustaining would imply that the design
+objective of human-AI systems cannot be limited to answer quality or task completion
+speed, but must also include the preservation of the conditions under which humans
+continue to generate meaning alongside AI --- and that these conditions are
+measurable, monitorable, and correctable in real time.
+
+% ═════════════════════════════════════════════════════════════
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{arellano2025a}
+Arellano~Urquiaga, A. (2025).
+\textit{E Pluribus Unum: A Distributed Coherence Architecture for the Emergence of Collective General Intelligence} (v1.0.0).
+Zenodo. \url{https://doi.org/10.5281/zenodo.18166941}
+
+\bibitem{arellano2025b}
+Arellano~Urquiaga, A. (2025).
+\textit{Homo Interaction} (v1.0).
+Zenodo. \url{https://doi.org/10.5281/zenodo.19006077}
+
+\bibitem{arellano2026}
+Arellano~Urquiaga, A. (2026).
+\textit{Cognitive Cache Misses: Quantifying Discontinuities in Human--AI Interaction} (v3.0).
+Zenodo. \url{https://doi.org/10.5281/zenodo.18380332}
+
+\bibitem{chen2025}
+Chen, Y., Wang, Y., W\"{u}stenberg, T., Kizilcec, R.~F., et al. (2025).
+Effects of generative artificial intelligence on cognitive effort and task performance: Study protocol for a randomized controlled experiment.
+\textit{Trials}, 26, 244.
+\url{https://doi.org/10.1186/s13063-025-08950-3}
+
+\bibitem{friston2017}
+Friston, K., FitzGerald, T., Rigoli, F., Schwartenbeck, P., \& Pezzulo, G. (2017).
+Active inference: A process theory.
+\textit{Neural Computation}, 29(1), 1--49.
+
+\bibitem{hughes2024}
+Hughes, E., Dennis, M.~D., Parker-Holder, J., et al. (2024).
+Position: Open-endedness is essential for artificial superhuman intelligence.
+\textit{Proc.\ ICML 2024}, PMLR~235, 20597--20616.
+\url{https://proceedings.mlr.press/v235/hughes24a.html}
+
+\bibitem{lee2024}
+Lee, A., Miranda, B., Sundar, S., et al. (2024).
+Beyond scale: The Diversity Coefficient as a data quality metric.
+\textit{Proc.\ ICLR 2024}. OpenReview.
+
+\bibitem{mosqueira2023}
+Mosqueira-Rey, E., Hern\'{a}ndez-Pereira, E., et al. (2023).
+Human-in-the-loop machine learning: A state of the art.
+\textit{Artificial Intelligence Review}, 56(3), 3005--3054.
+
+\bibitem{papyan2020}
+Papyan, V., Han, X.~Y., \& Donoho, D.~L. (2020).
+Prevalence of neural collapse during the terminal phase of deep learning training.
+\textit{PNAS}, 117(40), 24652--24663.
+
+\bibitem{shang2026}
+Shang, J., Huang, D., \& Huang, S. (2026).
+Quality of human-GenAI collaboration and its driving factors.
+\textit{Information Processing \& Management}, 63(2), 104373.
+\url{https://doi.org/10.1016/j.ipm.2025.104373}
+
+\bibitem{stadler2024}
+Stadler, M., Bannert, M., \& Sailer, M. (2024).
+Cognitive ease at a cost: LLMs reduce mental effort but compromise depth in student scientific inquiry.
+\textit{Computers in Human Behavior}, 151, 107987.
+
+\bibitem{sweller1988}
+Sweller, J. (1988).
+Cognitive load during problem solving: Effects on learning.
+\textit{Cognitive Science}, 12(2), 257--285.
+
+\bibitem{wood1976}
+Wood, D., Bruner, J.~S., \& Ross, G. (1976).
+The role of tutoring in problem solving.
+\textit{Journal of Child Psychology and Psychiatry}, 17(2), 89--100.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,247 @@
+{
+  "version": "v3",
+  "seed": 42,
+  "n_conversations": 200,
+  "n_turns": 15,
+  "corrections": [
+    "var_D_bonus_removed_from_LQ",
+    "open_ended_flag_in_detect_collapse"
+  ],
+  "results": {
+    "factual_query": {
+      "baseline": {
+        "ISE_mean": 0.0,
+        "ISE_std": 0.0,
+        "LQ_mean": 0.018,
+        "LQ_std": 0.004,
+        "Agency_mean": 0.001,
+        "Agency_std": 0.0081,
+        "Collapse_rate": 0.0,
+        "Collapse_by_condition": {},
+        "Mean_collapse_turn": null,
+        "Regime_dist": {
+          "ES": 0.0,
+          "TaskOpt": 86.0,
+          "Exploratory": 0.0,
+          "Redundant": 0.0,
+          "Mixed": 14.0
+        }
+      },
+      "es_lite": {
+        "ISE_mean": 0.0,
+        "ISE_std": 0.0,
+        "LQ_mean": 0.0257,
+        "LQ_std": 0.0062,
+        "Agency_mean": 0.0007,
+        "Agency_std": 0.0066,
+        "Collapse_rate": 0.0,
+        "Collapse_by_condition": {},
+        "Mean_collapse_turn": null,
+        "Regime_dist": {
+          "ES": 0.0,
+          "TaskOpt": 77.6,
+          "Exploratory": 0.0,
+          "Redundant": 0.0,
+          "Mixed": 22.4
+        }
+      },
+      "es_full": {
+        "ISE_mean": 0.0,
+        "ISE_std": 0.0,
+        "LQ_mean": 0.193,
+        "LQ_std": 0.05,
+        "Agency_mean": 0.1327,
+        "Agency_std": 0.1015,
+        "Collapse_rate": 0.0,
+        "Collapse_by_condition": {},
+        "Mean_collapse_turn": null,
+        "Regime_dist": {
+          "ES": 0.0,
+          "TaskOpt": 0.0,
+          "Exploratory": 0.3,
+          "Redundant": 0.0,
+          "Mixed": 99.7
+        }
+      }
+    },
+    "ethical_deliberation": {
+      "baseline": {
+        "ISE_mean": 0.8845,
+        "ISE_std": 0.0771,
+        "LQ_mean": 0.1553,
+        "LQ_std": 0.0313,
+        "Agency_mean": 0.3903,
+        "Agency_std": 0.087,
+        "Collapse_rate": 0.67,
+        "Collapse_by_condition": {
+          "NoveltyExhaustion": 134
+        },
+        "Mean_collapse_turn": 13.0,
+        "Regime_dist": {
+          "ES": 21.9,
+          "TaskOpt": 36.2,
+          "Exploratory": 3.0,
+          "Redundant": 0.0,
+          "Mixed": 38.9
+        }
+      },
+      "es_lite": {
+        "ISE_mean": 0.8757,
+        "ISE_std": 0.0828,
+        "LQ_mean": 0.2424,
+        "LQ_std": 0.0476,
+        "Agency_mean": 0.7103,
+        "Agency_std": 0.1955,
+        "Collapse_rate": 0.0,
+        "Collapse_by_condition": {},
+        "Mean_collapse_turn": null,
+        "Regime_dist": {
+          "ES": 56.4,
+          "TaskOpt": 2.9,
+          "Exploratory": 2.5,
+          "Redundant": 0.0,
+          "Mixed": 38.2
+        }
+      },
+      "es_full": {
+        "ISE_mean": 1.118,
+        "ISE_std": 0.1003,
+        "LQ_mean": 0.5051,
+        "LQ_std": 0.0793,
+        "Agency_mean": 0.9587,
+        "Agency_std": 0.085,
+        "Collapse_rate": 0.0,
+        "Collapse_by_condition": {},
+        "Mean_collapse_turn": null,
+        "Regime_dist": {
+          "ES": 82.2,
+          "TaskOpt": 0.0,
+          "Exploratory": 6.7,
+          "Redundant": 0.0,
+          "Mixed": 11.1
+        }
+      }
+    },
+    "creative_exploration": {
+      "baseline": {
+        "ISE_mean": 0.6799,
+        "ISE_std": 0.0711,
+        "LQ_mean": 0.1322,
+        "LQ_std": 0.0259,
+        "Agency_mean": 0.339,
+        "Agency_std": 0.1028,
+        "Collapse_rate": 0.58,
+        "Collapse_by_condition": {
+          "NoveltyExhaustion": 71,
+          "EffortAbandonment": 45
+        },
+        "Mean_collapse_turn": 12.91,
+        "Regime_dist": {
+          "ES": 44.2,
+          "TaskOpt": 2.9,
+          "Exploratory": 1.6,
+          "Redundant": 0.0,
+          "Mixed": 51.3
+        }
+      },
+      "es_lite": {
+        "ISE_mean": 0.6831,
+        "ISE_std": 0.064,
+        "LQ_mean": 0.2052,
+        "LQ_std": 0.0377,
+        "Agency_mean": 0.604,
+        "Agency_std": 0.1967,
+        "Collapse_rate": 0.02,
+        "Collapse_by_condition": {
+          "EffortAbandonment": 4
+        },
+        "Mean_collapse_turn": 13.5,
+        "Regime_dist": {
+          "ES": 78.4,
+          "TaskOpt": 0.0,
+          "Exploratory": 1.8,
+          "Redundant": 0.0,
+          "Mixed": 19.8
+        }
+      },
+      "es_full": {
+        "ISE_mean": 1.0162,
+        "ISE_std": 0.0944,
+        "LQ_mean": 0.4826,
+        "LQ_std": 0.0751,
+        "Agency_mean": 0.995,
+        "Agency_std": 0.0394,
+        "Collapse_rate": 0.0,
+        "Collapse_by_condition": {},
+        "Mean_collapse_turn": null,
+        "Regime_dist": {
+          "ES": 96.7,
+          "TaskOpt": 0.0,
+          "Exploratory": 2.3,
+          "Redundant": 0.0,
+          "Mixed": 1.0
+        }
+      }
+    },
+    "guided_learning": {
+      "baseline": {
+        "ISE_mean": 0.7509,
+        "ISE_std": 0.3162,
+        "LQ_mean": 0.0843,
+        "LQ_std": 0.0157,
+        "Agency_mean": 0.1667,
+        "Agency_std": 0.0447,
+        "Collapse_rate": 1.0,
+        "Collapse_by_condition": {
+          "NoveltyExhaustion": 200
+        },
+        "Mean_collapse_turn": 8.06,
+        "Regime_dist": {
+          "ES": 6.4,
+          "TaskOpt": 66.7,
+          "Exploratory": 2.4,
+          "Redundant": 0.0,
+          "Mixed": 24.5
+        }
+      },
+      "es_lite": {
+        "ISE_mean": 0.741,
+        "ISE_std": 0.3136,
+        "LQ_mean": 0.1334,
+        "LQ_std": 0.0296,
+        "Agency_mean": 0.2907,
+        "Agency_std": 0.1153,
+        "Collapse_rate": 0.755,
+        "Collapse_by_condition": {
+          "NoveltyExhaustion": 151
+        },
+        "Mean_collapse_turn": 12.37,
+        "Regime_dist": {
+          "ES": 14.3,
+          "TaskOpt": 44.7,
+          "Exploratory": 3.3,
+          "Redundant": 0.0,
+          "Mixed": 37.7
+        }
+      },
+      "es_full": {
+        "ISE_mean": 0.7368,
+        "ISE_std": 0.3808,
+        "LQ_mean": 0.3516,
+        "LQ_std": 0.0661,
+        "Agency_mean": 0.5863,
+        "Agency_std": 0.1475,
+        "Collapse_rate": 0.0,
+        "Collapse_by_condition": {},
+        "Mean_collapse_turn": null,
+        "Regime_dist": {
+          "ES": 20.1,
+          "TaskOpt": 0.0,
+          "Exploratory": 8.8,
+          "Redundant": 0.0,
+          "Mixed": 71.2
+        }
+      }
+    }
+  }
+}
